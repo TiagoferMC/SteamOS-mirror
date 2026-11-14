@@ -417,7 +417,7 @@ clean() {
 }
 
 install() {
-    paru -Syu --noconfirm --overwrite '*' "$@"
+    paru -Syu --noconfirm --needed --overwrite '*' "$@"
     clean
 }
 
