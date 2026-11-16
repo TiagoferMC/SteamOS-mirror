@@ -426,7 +426,7 @@ install_packages () {
     # util-linux is already required by base, as well as sed and (g)awk
     local -a base=(base base-devel moreutils bash zsh ttf-firacode-nerd bat eza
                    skim fd fzf ripgrep repgrep bash-completion zsh-completions
-                   git-zsh-completion zsh-autosuggestions)
+                   git-zsh-completion zsh-autosuggestions fcitx5-im)
     [[ $BASE == 1 ]] && install "${base[@]}"
 
     # Network utilities
