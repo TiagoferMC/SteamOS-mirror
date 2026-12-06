@@ -441,7 +441,7 @@ install_packages () {
                       geoip2-database dnscrypt-proxy wireguard-tools noip)
     [[ $NETWORK == 1 ]] && install "${network[@]}"
 
-    # DIsk utilities
+    # Disk utilities
     local -a disk=(testdisk rsync)
     [[ $DISK == 1 ]] && install "${disk[@]}"
 
