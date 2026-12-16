@@ -446,7 +446,7 @@ install_packages () {
     [[ $DISK == 1 ]] && install "${disk[@]}"
 
     # Audio utilities
-    local -a audio=(realtime-privileges)
+    local -a audio=(realtime-privileges gst-libav)
     [[ $AUDIO == 1 ]] && install "${audio[@]}"
 
     # Input utilities
