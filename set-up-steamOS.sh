@@ -462,8 +462,7 @@ install_packages () {
 
     # Game utilitiess
     local -a game=(mangohud lib32-mangohud gamemode gamescope lib32-gamescope
-                   xdg-desktop-portal-gamescope waydroid-helper-bin scopebuddy
-                   yad)
+                   xdg-desktop-portal-gamescope scopebuddy yad)
     [[ $GAME == 1 ]] && install "${game[@]}"
 
     # Image utilities
@@ -501,8 +500,11 @@ add_groups () {
     local -a printer=(lpadmin)
     [[ $PRINTER_GROUP == 1 ]] && groups+=("${printer[@]}")
 
-    IFS=,; sudo groupadd -f "${groups[*]}" &&
-           sudo usermod -aG "${groups[*]}" "$USER"
+    for group in groups; do
+	    sudo groupadd -f "$group";
+    done
+
+    IFS=,; sudo usermod -aG "${groups[*]}" "$USER"
 }
 
 config_dnscrypt() {
