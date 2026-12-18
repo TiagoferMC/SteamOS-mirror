@@ -33,11 +33,11 @@ cat << EOF | sudo tee /etc/security/limits.d/memlock.conf
 EOF
 
 # I/O Scheduler
-cat << EOF | sudo tee /etc/udev/rules.d/64-ioschedulers.rules
-ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/scheduler}="kyber"
-ACTION=="add|change", KERNEL=="sd[a-z]|mmcblk[0-9]*", \
-ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="kyber"
-EOF
+# cat << EOF | sudo tee /etc/udev/rules.d/64-ioschedulers.rules
+# ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/scheduler}="kyber"
+# ACTION=="add|change", KERNEL=="sd[a-z]|mmcblk[0-9]*", \
+# ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="kyber"
+# EOF
 
 # File Access Times
 sudo sed -i -e '/home/s/\bdefaults\b/&,noatime/' /etc/fstab
